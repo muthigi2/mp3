@@ -13,8 +13,16 @@ var app = express();
 // Use environment defined port or 3000
 var port = process.env.PORT || 3000;
 
-// Connect to a MongoDB --> Uncomment this once you have a connection string!!
-//mongoose.connect(process.env.MONGODB_URI,  { useNewUrlParser: true });
+// Connect to MongoDB (Atlas connection string should be set in MONGODB_URI)
+if (!process.env.MONGODB_URI) {
+    console.warn('MONGODB_URI is not set. Please configure your MongoDB Atlas connection string in a .env file.');
+} else {
+    mongoose.connect(process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
+        .then(() => console.log('Connected to MongoDB'))
+        .catch((err) => {
+            console.error('MongoDB connection error:', err.message);
+        });
+}
 
 // Allow CORS so that backend and frontend could be put on different servers
 var allowCrossDomain = function (req, res, next) {
